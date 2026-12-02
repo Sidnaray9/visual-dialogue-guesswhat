@@ -1,0 +1,23 @@
+{
+  "note": "Numbers from the saved outputs of the original Colab run (single run, seed 42, Qwen3.5-0.8B, GuessWhat?! test split first 120 games, Colab GPU, bf16). Not re-run in this repo.",
+  "setup": {
+    "heldout_images": 20, "train_images": 80, "val_images": 20,
+    "train_qa": 364, "val_qa": 82, "oracle_benchmark_cases": 53, "games": 20, "turns_per_game": 5,
+    "lora": {"r": 8, "alpha": 16, "dropout": 0.05, "targets": 7, "matched_modules": 96,
+             "trainable_params": 3194880, "trainable_percent": 0.3732, "epochs": 2, "steps": 182}
+  },
+  "oracle_benchmark": {
+    "zero_shot": {"accuracy": 0.6226, "yes_accuracy": 0.9565, "no_accuracy": 0.3667, "strict_valid_rate": 1.0},
+    "lora": {"accuracy": 0.7170, "yes_accuracy": 0.6087, "no_accuracy": 0.8000, "strict_valid_rate": 1.0},
+    "gold_counts": {"Yes": 23, "No": 30}
+  },
+  "lora_loss": {"epoch1": {"train": 1.546608, "val": 1.574109}, "epoch2": {"train": 1.500140, "val": 1.555947}},
+  "games": {
+    "first_prompt": {"zero_shot_oracle": 0.15, "lora_oracle": 0.15},
+    "guarded_first_prompt": {"zero_shot_oracle": 0.15, "lora_oracle": 0.15,
+                             "question_fallback_rate": {"zero_shot_oracle": 0.82, "lora_oracle": 0.80}},
+    "role_separated_prompt": {"zero_shot_oracle": 0.30, "lora_oracle": 0.30, "selector_valid_rate": 1.0,
+                              "question_fallback_rate": {"zero_shot_oracle": 0.61, "lora_oracle": 0.64},
+                              "mean_question_attempts": {"zero_shot_oracle": 2.25, "lora_oracle": 2.29}}
+  }
+}

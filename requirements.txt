@@ -1,0 +1,11 @@
+torch
+transformers>=5.2
+peft>=0.18
+trl>=0.28
+datasets>=4.5
+accelerate
+pillow
+pandas
+numpy
+pyyaml
+pytest

@@ -1,0 +1,20 @@
+model_id: Qwen/Qwen3.5-0.8B      # same model plays Questioner and Oracle
+split: test                      # streamed from the jxu124/guesswhat copy on Hugging Face
+n_images: 120                    # first 20 held out for evaluation, 100 for fine-tuning
+n_heldout: 20
+val_fraction: 0.2
+questions_per_image: 3           # Oracle benchmark: first 3 human questions per held-out image
+turns: 5
+question_temperature: 0.25
+seed: 42
+output_dir: outputs              # adapters, merged model, CSVs (git-ignored)
+
+# LoRA on every attention and MLP projection of the language model
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+epochs: 2
+lr: 1.0e-4
+grad_accum: 4
+warmup_ratio: 0.05
